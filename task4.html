@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>MyTasks — Material Aqua</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-top">
+      <div class="brand">
+        <i class="fa-solid fa-list-check"></i>
+        <div>
+          <h1>MyTasks</h1>
+          <small>Material Aqua</small>
+        </div>
+      </div>
+      <div class="top-actions">
+        <button id="open-tutorial" class="icon-btn" title="Tutorial"><i class="fa-solid fa-circle-info"></i></button>
+        <button id="clear-all" class="icon-btn danger" title="Clear all tasks"><i class="fa-solid fa-trash-alt"></i></button>
+      </div>
+    </header>
+
+    <main class="app-main">
+      <section class="add-area">
+        <input id="task-input" type="text" placeholder="What needs to be done?" autocomplete="off" />
+        <button id="add-btn" class="primary-btn"><i class="fa-solid fa-plus"></i> Add</button>
+      </section>
+
+      <section class="controls">
+        <div class="filters" role="tablist" aria-label="Task filters">
+          <button class="filter-btn active" data-filter="all">All</button>
+          <button class="filter-btn" data-filter="active">Active</button>
+          <button class="filter-btn" data-filter="completed">Completed</button>
+        </div>
+        <div class="stats">
+          <div>Total <span id="total-tasks">0</span></div>
+          <div>Done <span id="completed-tasks">0</span></div>
+        </div>
+      </section>
+
+      <section class="task-area">
+        <ul id="task-list" class="task-list" aria-live="polite">
+          <!-- tasks injected here -->
+        </ul>
+
+        <div id="empty-state" class="empty-state">
+          <i class="fa-solid fa-calendar-check"></i>
+          <h3>No tasks yet</h3>
+          <p>Add your first task using the input above.</p>
+        </div>
+      </section>
+    </main>
+
+    <footer class="app-footer">
+      <small>Made with ♥ · Material Aqua Theme</small>
+    </footer>
+  </div>
+
+  <!-- Tutorial Modal -->
+  <div id="tutorial" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="tutorial-title">
+    <div class="modal-card">
+      <header class="modal-header">
+        <h2 id="tutorial-title"><i class="fa-solid fa-rocket"></i> Welcome to MyTasks</h2>
+      </header>
+      <div class="modal-body">
+        <p>Quick tips to get started:</p>
+        <ul>
+          <li>Type a task and press <strong>Add</strong> or <strong>Enter</strong>.</li>
+          <li>Click the round checkbox to mark complete.</li>
+          <li>Use filter buttons to view tasks.</li>
+          <li>Tasks are saved locally in your browser.</li>
+        </ul>
+      </div>
+      <footer class="modal-footer">
+        <button id="close-tutorial" class="secondary-btn">Got it</button>
+      </footer>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
